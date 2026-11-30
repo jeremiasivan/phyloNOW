@@ -77,7 +77,26 @@ If you have multiple PhyloNOW runs representing different chromosomes from the s
 ## <a id="inout">Input and Output Files</a>
 
 ### Input Files
-To run PhyloNOW, users are required to provide multiple sequence alignment in FASTA format.
+To run PhyloNOW, users are required to provide multiple sequence alignment in FASTA format. If the input alignments are stored in MAF format and each block represents individual synteny blocks, users can use <a href="https://doi.org/10.1093/bib/bbq072">`PHAST`</a> to convert them into FASTA. For example:
+
+1. Extract individual syteny blocks
+    ```
+    maf_parse \
+        --split 1 \                 # extract each block
+        --out-root syn_block \      # set prefix
+        --out-root-digits 4 \       # set numerator
+        input.maf                   # input file
+    ```
+
+2. Convert each MAF output (e.g., `syn_block000001.maf`, `syn_block000002.maf`) to FASTA
+    ```
+    msa_view \
+        syn_block0001.maf \         # input file
+        -i MAF \                    # input format
+        -m \                        # convert all missing data characters to gaps
+        -G 1 \                      # remove columns with all gaps
+        > input.fasta               # output FASTA
+    ```
 
 ### Output Files
 Running PhyloNOW will create an output folder that consists of:
@@ -125,4 +144,4 @@ See <a href="/example/">`example/`</a> for example input and output files for ru
 13. Anthropic. (<a href="https://claude.ai/">2026</a>). Claude 4.6 Sonnet was used to generate `config.yaml` and `run_pipeline.R`. 
 
 ---
-*Last update: 17 August 2026 by Jeremias Ivan*
+*Last update: 30 November 2026 by Jeremias Ivan*
